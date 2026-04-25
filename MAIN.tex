@@ -1,0 +1,215 @@
+\documentclass[11pt,letterpaper]{report}
+
+% here are your usual packages
+\usepackage{bm,amsmath,amsthm,amssymb,amscd,xfrac}
+\usepackage[left=0.75in,top=1in,bottom=1in,right=0.75in]{geometry}
+\usepackage{graphicx,caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage[title]{appendix}
+\usepackage{pgfgantt}
+%\usepackage[biblabel]{cite}
+% end of your usual packages
+\usepackage{tocloft}
+\usepackage[nottoc]{tocbibind}
+
+% add space between paragraphs throughout the document
+\setlength{\parskip}{0.5\baselineskip}
+
+% Custom formatting for parts (optional)
+\usepackage{titlesec}
+
+\hypersetup{linktocpage=true}
+
+% these are the commands for tikz and pgfplots
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=newest} 
+\pgfplotsset{plot coordinates/math parser=false}
+\newlength\figureheight 
+\newlength\figurewidth
+% end of the tikz/pgfplots commands
+
+% this section defines an Example environment
+\newtheoremstyle{mytheoremstyle} % name
+{\topsep}                    % Space above
+{\topsep}                    % Space below
+{\itshape}                   % Body font
+{}                           % Indent amount
+{\bfseries}                  % Theorem head font
+{.}                          % Punctuation after theorem head
+{.5em}                       % Space after theorem head
+{}                           % Theorem head spec (can be left empty, meaning ‘normal’)
+\theoremstyle{mytheoremstyle}
+\newtheorem{example}{Example}
+% end Example environment definition
+
+% make the captions label be bold, text be bold, delimiter be a period
+\usepackage[margin=20pt,font=small,labelfont=bf,textfont=bf,labelsep=period]{caption}
+
+\include{AREUSformat}
+
+
+\newcommand{\papertitle}{\Huge Alzheimer's Notes}
+\newcommand{\papertype}{Tech Report}
+%\newcommand{\titlewidth}{0.7\linewidth}
+\newcommand{\papernumber}{AREUS \#\#\#\#}
+\newcommand{\grantnumber}{\quad}
+\newcommand{\distro}{AREUS Internal Release Only}
+\newcommand{\authors}{William N. Fife}
+\newcommand{\authorwidth}{0.6\linewidth}
+\title{\papertitle}
+\author{\authors}
+\date{\today}
+
+% tabel of contents dots
+\renewcommand\cftsecleader{\cftdotfill{\cftdotsep}}
+
+% a few miscellaneous options
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks[1]
+
+\newcommand{\twovec}[2]{\left[\begin{array}{c} #1 \\ #2 \end{array}\right]}
+\newcommand{\twomat}[4]{\left[\begin{array}{cc} #1 & #2 \\ #3 & #4 \end{array}\right]}
+\newcommand{\detr}[1]{\bm{\left|}#1\bm{\right|}}
+\newcommand{\expn}[1]{\operatorname{exp}\left\{#1\right\}}
+%   - the following commands define the commands for equation, figure, etc. referencing
+\newcommand{\equ}[1]{Eq.~(\ref{#1})}
+\newcommand{\equt}[2]{Eqs.~(\ref{#1})~and~(\ref{#2})}
+\newcommand{\equthr}[3]{Eqs.~(\ref{#1}),~(\ref{#2}),~and~(\ref{#3})}
+\newcommand{\equs}[2]{Eqs.~(\ref{#1})-(\ref{#2})}
+\newcommand{\equg}[1]{Eqs.~(\ref{#1})}
+\newcommand{\bequ}[1]{Equation~(\ref{#1})}
+\newcommand{\bequt}[2]{Equations~(\ref{#1})~and~(\ref{#2})}
+\newcommand{\bequs}[2]{Equations~(\ref{#1})-(\ref{#2})}
+\newcommand{\bequg}[1]{Equations~(\ref{#1})}
+\newcommand{\fig}[1]{Fig.~(\ref{#1})}
+\newcommand{\figt}[2]{Figs.~(\ref{#1})~and~(\ref{#2})}
+\newcommand{\figthr}[3]{Figs.~(\ref{#1}),~(\ref{#2}),~and~(\ref{#3})}
+\newcommand{\figs}[2]{Figs.~(\ref{#1})--(\ref{#2})}
+\newcommand{\figg}[1]{Figs.~(\ref{#1})}
+\newcommand{\bfig}[1]{Figure~(\ref{#1})}
+\newcommand{\bfigt}[2]{Figures~(\ref{#1})~and~(\ref{#2})}
+\newcommand{\bfigs}[2]{Figures~(\ref{#1})-(\ref{#2})}
+\newcommand{\bfigg}[1]{Figures~(\ref{#1})}
+\newcommand{\tbl}[1]{Table~\ref{#1}}
+\newcommand{\tbls}[2]{Tables~\ref{#1}~and~\ref{#2}}
+\newcommand{\app}[1]{Appendix~\ref{#1}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\alg}[1]{Algorithm~\ref{#1}}
+\newcommand{\exam}[1]{Example~\ref{#1}}
+\newcommand{\examt}[2]{Examples~\ref{#1}~and~\ref{#2}}
+
+\newcommand{\tikzcircle}[2][red,fill=red]{\tikz[baseline=-0.5ex]\draw[#1,radius=#2] (0,0) circle ;}%
+
+% your own set of commands
+\newcommand{\bmc}[1]{\bm{\mathcal{#1}}}
+\newcommand{\non}{\nonumber}
+\newcommand{\T}[0]{T}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\diagm}[1]{{\operatorname{diag}}\left\{#1\right\}}
+\newcommand{\diag}[1]{\left[#1 \smallsetminus\right]}
+\newcommand{\cross}[1]{\left[#1 \times\right]}
+\newcommand{\crosss}[1]{[#1 \times]}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\dotp}[2]{#1 \cdot #2}
+\newcommand{\var}[1]{\delta\left\{#1\right\}}
+\newcommand{\qua}[1]{\bar{\bm{#1}}}
+\newcommand{\exv}[1]{\operatorname{\mathbb{E}}\big\{#1\big\}}
+\newcommand{\exvs}[2]{\operatorname{\mathbb{E}}_{#1}\{#2\}}
+\newcommand{\exvt}[1]{{\operatorname{\mathbb{E}}}\left\{#1 #1^T\right\}}
+\newcommand{\inv}[1]{ #1^{-1}}
+\newcommand{\invt}[1]{ #1^{-T}}
+\newcommand{\td}[0]{\text{d}}
+\newcommand{\note}[1]{\textcolor{red}{(#1)}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdb}[2]{\frac{\partial}{\partial #2} \left\{ #1 \right\}}
+
+% sizing macros
+\newcommand{\sizelabel}[0]{\footnotesize}
+\newcommand{\sizelegend}[0]{\footnotesize}
+\newcommand{\sizetick}[0]{\tiny}
+
+
+\tikzset{
+	treenode/.style = {shape=rectangle, rounded corners,
+		draw, align=center,
+		top color=white, bottom color=gray},
+	root/.style     = {treenode, font=\Large, bottom color=gray},
+	env/.style      = {treenode, font=\ttfamily\normalsize},
+	dummy/.style    = {circle,draw}
+}
+
+
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\addtocontents{toc}{~\hfill\textbf{Page}\par}
+\clearpage
+
+% this starts the rest of the document
+\pagestyle{simple}
+\setcounter{page}{1}
+
+%------------------------------------------------
+%
+% SECTION: Mathematical Underpinnings
+%
+%------------------------------------------------
+\input{mathematical_underpinnings}
+
+%------------------------------------------------
+%
+% SECTION: Estimation Techniques
+%
+%------------------------------------------------
+\input{estimation_techniques}
+
+%------------------------------------------------
+%
+% SECTION: Stochastic Guidance
+%
+%------------------------------------------------
+\input{stochastic_guidance}
+
+%------------------------------------------------
+%
+% SECTION: Measurement Models
+%
+%------------------------------------------------
+\input{measurement_models}
+
+%------------------------------------------------
+%
+% SECTION: Interesting Ideas
+%
+%------------------------------------------------
+\input{interesting_ideas}
+
+%------------------------------------------------
+%
+% SECTION: MISC
+%
+%------------------------------------------------
+\input{misc}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% references
+\newpage
+\bibliographystyle{ieeetr}
+\bibliography{bibliography.bib}
+
+\end{document}

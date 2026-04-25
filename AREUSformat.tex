@@ -1,0 +1,45 @@
+% these are the commands to generate the headers and footers
+\usepackage{fancyhdr}
+\fancypagestyle{head}{%
+	\fancyhf{}% Clear header/footer
+	\fancyfoot[C]{\pagenumbering{arabic} \quad \\[2.5pt]}%
+	\renewcommand{\headrulewidth}{0.0pt}
+	\renewcommand{\footrulewidth}{0.0pt}
+}
+\fancypagestyle{simple}{%
+	\fancyhf{}% Clear header/footer
+	\fancyfoot[L]{}%
+	\fancyfoot[C]{\thepage \\[2.5pt]}%
+	\renewcommand{\headrulewidth}{0.0pt}
+	\renewcommand{\footrulewidth}{0.5pt}
+}
+% end of header/footer commands
+\renewcommand{\labelitemii}{$\circ$}
+
+%\newcommand*{\titleTH}{\begingroup % Create the command for including the title page in the document
+%	\raggedleft % Right-align all text
+%	\vspace*{\baselineskip} % Whitespace at the top of the page
+%	{\includegraphics[width=2.25in]{logo/areus.png}}\\[0.10\textheight]%
+%	{\Huge\bfseries\papertype}\\[0.05\textheight]
+%	{\hfill\begin{minipage}{\titlewidth}\LARGE\bfseries\raggedleft\papertitle\end{minipage}}\\[0.05\textheight]% title
+%	{\hfill\begin{minipage}{\authorwidth}\large\bfseries\raggedleft\authors\end{minipage}}\\[0.05\textheight]%authors
+%	{\Large\itshape\papernumber}\\[0.05\textheight]% document number
+%	{\Large \grantnumber}\\ %grant number
+%	\vfill
+%	{\includegraphics[width=1.5in]{logo/Logo_356.pdf}}\par % university logo
+%	\vspace*{3\baselineskip} % Whitespace at the bottom of the page
+%\endgroup}
+
+\newcommand*{\titleTH}{\begingroup  % title page command
+	\noindent\rule{\linewidth}{1.5pt}\\
+	\begin{minipage}{0.25\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{logo/TAM-Logo}
+	\end{minipage}\hfill
+	\begin{minipage}{0.70\linewidth}
+		\Huge\bfseries{\papertitle}\vspace{5pt} \\
+		\Large\authors\\
+		\vfill
+	\end{minipage}\\
+	\rule{\linewidth}{1.5pt}
+	\endgroup}

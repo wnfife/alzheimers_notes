@@ -1,0 +1,50 @@
+\part{Estimation}
+
+\chapter{Parameter Estimation and Least Squares}
+
+\chapter{Navigation}
+
+\section{On Kalman Filtering}
+
+The Joseph formulation of the covariance update not only encourages symmetry of the posterior covariance, but it is inherently a more accurate equation to first order perturbations. To see this, let 
+
+
+\subsection{Stochastic Cloning}
+
+
+\subsection{Gaussian Mixture ``Negative Information" Update}
+
+
+\subsection{Bancroft Least Squares for GNSS}
+
+
+\subsection{Masreliez Filter}
+
+\chapter{A Breviary of Filters}
+
+\section{Translational Orbit Extended Kalman Filter}
+This filter may be favorable for those that value simplicity in filter design and a very low computational burden. 
+In its simplest form, the filter state vector includes the inertial position and velocity, accelerometer parameters, and the inertial to IMU attitude quaternion as a consider state.
+In general, the type of measurements that this filter can ingest are those that are suitably modeled by the aforementioned state vector. This can include range-finder measurements to ``known''
+objects and position-point solutions (e.g., GPS or a vision-navigation box).
+
+The full system state is defined as
+\begin{align}
+    \label{eqn::trans_ekf::state}
+    \bm{x} = [(\bm{r}_{c/i}^i)^T ~~ (\bm{v}_{c/i}^i)^T ~~ \bm{p}_{a}^T ~~ \bm{p}_{s}^T ~~ (\bm{q}_{i}^c)^T]^T
+\end{align}
+where,
+\begin{itemize}
+    \item $\bm{r}_{c/i}^i$ is the position of the IMU origin w.r.t the active central body, expressed in CBI
+    \item $\bm{v}_{c/i}^i$ is the velocity of the IMU origin w.r.t the active central body, expressed in CBI
+    \item $\bm{p}_{a}$ is the vector of error parameters (e.g., bias, scale factor) for the accelerometer, typically expressed in the IMU case frame for coordinatized quantities
+    \item $\bm{p}_{s}$ is the vector of error parameters used in sensor models
+    \item $\bm{q}_{i}^c$ is the attitude quaternion defining the transformation from CBI to the IMU case frame, used as a consider state
+\end{itemize}
+
+The error state is defined as
+\begin{align}
+    \label{eqn::trans_ekf::error}
+    \delta \bm{x} = [ (\delta \bm{r}_{c/i}^i)^T ~~ (\delta\bm{v}_{c/i}^i)^T ~~ \delta\bm{p}_{a}^T ~~ \delta\bm{p}_{s}^T ~~ (\delta\bm{\phi}_{i}^c)^T ]^T 
+\end{align}
+

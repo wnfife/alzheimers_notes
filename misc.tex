@@ -1,0 +1,12 @@
+\chapter{Miscellaneous}
+
+\subsection{Logistic and Softmax Functions}
+The logistic function is an S-shaped curve with the equation
+\begin{align*}
+	f(x) = \frac{L}{1 + \expn{-k(x - x_0)}}
+\end{align*}
+where $x_0$ is the domain midpoint, $L$ is the supremum/maximum of the range, and $k$ is the logistic growth rate. This function is the basis for classification in machine learning. The multidimensional version of the logistic function is the softmax function. It is used to describe a probability distribution over $M$ different outcomes. Given a vector $\bm{z}$ of labels, the $i^{\text{th}}$ element of the softmax function is defined as
+\begin{align*}
+	f_i(\bm{z}) = \frac{\expn{\bm{w}_i^T \bm{z} + b_i}}{\sum_{j = 1}^{M} \expn{\bm{w}_j^T \bm{z} + b_j}}
+\end{align*}
+where $\bm{w}_j$ and $b_j$ are a vector weight and scalar bias, respectively. Essentially, this is the CDF. The PDF is given by differentiation with respect to the vector $\bm{z}$. I have found that the bias shifts where the ``S" occurs and the weights describe the slope of the ``S."
